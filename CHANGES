@@ -1,3 +1,12 @@
+2.0.0 2026-12-08
+  - File names follow TemplateFlow 2.0 (BIDS 1.11.0): 1 file renamed. .renames.tsv
+    lists the former names, which the TemplateFlow client serves, with a warning,
+    until its version 27.0.
+  - template_description.json: RRID with its prefix; res blocks follow the file names
+    and the image headers; BIDSVersion 1.11.0, TemplateFlowVersion 2.0.0.
+  - Licenses: License LicenseRef-HPND-MNI (was 'See LICENSE file'); LICENSE starts
+    with its SPDX-License-Identifier line.
+  - New files: README.md.
 
 ## Tue Dec  8 00:00:00 2026 - Averages and eye mask from the MNI's files
 The three averages are written again from the MNI's files
