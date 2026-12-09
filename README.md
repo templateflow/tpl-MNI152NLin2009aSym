@@ -108,6 +108,6 @@ The template is distributed under the MNI's copyright notice (`LicenseRef-HPND-M
 - Tohka J, Zijdenbos A, Evans A (2004). Fast and robust parameter estimation for statistical
   partial volume models in brain MRI. NeuroImage 23(1):84-97.
   https://doi.org/10.1016/j.neuroimage.2004.05.007
-- Tohka J, Krestyannikov E, Dinov ID, Graham AM, Shattuck DW, Ruotsalainen U, Toga AW (2007).
-  Genetic algorithms for finite mixture model based voxel classification in neuroimaging.
+- Tohka J, Krestyannikov E, Dinov ID, MacKenzie-Graham A, Shattuck DW, Ruotsalainen U, Toga AW
+  (2007). Genetic algorithms for finite mixture model based voxel classification in neuroimaging.
   IEEE Trans Med Imaging 26(5):696-711. https://doi.org/10.1109/TMI.2007.895453
