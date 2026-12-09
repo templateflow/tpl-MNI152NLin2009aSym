@@ -7,6 +7,8 @@
   - Licenses: License LicenseRef-HPND-MNI (was 'See LICENSE file'); LICENSE starts
     with its SPDX-License-Identifier line.
   - New files: README.md.
+  - README.md: the fourth author of Tohka et al. (2007) is MacKenzie-Graham A (was
+    Graham AM, from Crossref's record, which splits the surname).
 
 ## Tue Dec  8 00:00:00 2026 - Averages and eye mask from the MNI's files
 The three averages are written again from the MNI's files
