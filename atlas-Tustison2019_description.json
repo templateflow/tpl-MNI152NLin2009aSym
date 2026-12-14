@@ -1,0 +1,16 @@
+{
+  "Name": "ANTs 6-Class Tissue Priors and Segmentations for MNI152NLin2009aSym",
+  "License": "CC-BY-4.0",
+  "Description": "ANTs six-class tissue probability priors (CSF, CGM, WM, SGM, BS, CBM), Joint Label Fusion and Atropos six-class segmentations, and brain extraction mask natively on MNI152NLin2009aSym (Tustison & Avants, 2019).",
+  "Authors": [
+    "Tustison NJ",
+    "Avants BB"
+  ],
+  "Curators": [
+    "Devenyi GA"
+  ],
+  "ReferencesAndLinks": [
+    "https://doi.org/10.6084/m9.figshare.8061914.v1",
+    "https://doi.org/10.1016/j.neuroimage.2014.05.044"
+  ]
+}

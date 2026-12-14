@@ -1,0 +1,2 @@
+atlas_id	name	license	description	authors	curators	references_and_links	readme
+atlas-Tustison2019	ANTs 6-Class Tissue Priors and Segmentations for MNI152NLin2009aSym	CC-BY-4.0	ANTs six-class tissue probability priors (CSF, CGM, WM, SGM, BS, CBM), Joint Label Fusion and Atropos six-class segmentations, and brain extraction mask natively on MNI152NLin2009aSym (Tustison & Avants, 2019).	["Tustison NJ", "Avants BB"]	["Devenyi GA"]	["https://doi.org/10.6084/m9.figshare.8061914.v1", "https://doi.org/10.1016/j.neuroimage.2014.05.044"]	docs/atlases/Tustison2019.md
