@@ -79,10 +79,38 @@ in December 2026.
 | `res-1` `desc-brain_mask` | Brain mask |
 | `res-1` `desc-eye_mask` | Eye mask: 1 over the orbits, the face and the air around them, in a box at the front of the head (y from -4 mm), and 0 elsewhere |
 | `res-4` `desc-face_mask` | Face mask, on the 4 mm grid the MNI distributes it on (46 × 32 × 59 voxels); about three quarters of its ones lie outside the field of view of the other images |
+| `atlas-Tustison2019` (`res-1` `probseg`, `dseg`, `mask`) | ANTs six-class tissue priors (`CSF`, `CGM`, `WM`, `SGM`, `BS`, `CBM`), JLF and Atropos six-class segmentations, and brain extraction mask (Tustison & Avants, 2019; `CC-BY-4.0`; see `docs/atlases/Tustison2019.md`) |
+
+### Added ANTs Tissue Priors and Segmentations (`atlas-Tustison2019`)
+
+The `atlas-Tustison2019` six-class tissue priors, six-class Joint Label Fusion (`desc-jlf_dseg`)
+and Atropos (`desc-atropos_dseg`) segmentations, and ANTs brain extraction mask
+(`desc-brain_mask`) are curated via `scripts/curate_ants_priors.py` from
+`ANTs_files_for_mni_icbm152_nlin_sym_09a.zip` (Tustison & Avants, 2019; Figshare
+`https://doi.org/10.6084/m9.figshare.8061914.v1`), on the exact `res-1` grid (`197 × 233 × 189`,
+1 mm isotropic, RAS+, origin `[-98, -134, -72]` mm, NIfTI `sform_code=4`, `qform_code=4`).
+
+- Upstream `Priors/priors1.nii.gz` (CSF) contains minor out-of-range values (`[-0.001625, 1.0041]`)
+  and is clamped strictly to `[0, 1]` before `int16` scaling (`scl_slope = max / 32767`).
+- Unlike the older `tpl-NKI` and `tpl-KirbyMultiModal` six-class segmentations, both
+  `JLF/antsJlfLabels.nii.gz` and `CorticalThickness/antsBrainSegmentation.nii.gz` use the same
+  label ordering as `Priors/priors1..6` (`1=CSF`, `2=CGM`, `3=WM`, `4=SGM`, `5=BS`, `6=CBM`),
+  verified programmatically in `scripts/curate_ants_priors.py`.
+- Upstream intermediate N4/JLF intensity volumes (`antsBrainSegmentation{0,1}N4`,
+  `antsJlfIntensity`), Atropos posteriors (`antsBrainSegmentationPosteriors1..6`), and volumetric
+  cortical thickness (`CorticalThickness/antsCorticalThickness.nii.gz`) are excluded: the
+  intensity images duplicate the canonical MNI T1w/T2w templates, and TemplateFlow 2.0 does not
+  define a volumetric cortical thickness suffix.
 
 ## License
 
-The template is distributed under the MNI's copyright notice (`LicenseRef-HPND-MNI`, in `LICENSE`).
+The base template is distributed under the MNI's copyright notice (`LicenseRef-HPND-MNI`, in `LICENSE`).
+The added `atlas-Tustison2019` priors, JLF/Atropos segmentations, and ANTs brain extraction mask
+are distributed under `CC-BY-4.0` (the DataCite/OAI-PMH license of Figshare record `8061914`), as
+recorded in `tpl-MNI152NLin2009aSym_atlases.tsv` and `atlas-Tustison2019_description.json`. Note
+that the upstream JLF labels and priors were generated using 15 training atlases from the MICCAI
+2012 Multi-Atlas Labeling Challenge (Landman & Warfield, 2012; `CC-BY-NC`, derived from OASIS
+scans) and the ANTs Kirby template (`antsCT.sh`).
 
 ## References
 
@@ -97,6 +125,9 @@ The template is distributed under the MNI's copyright notice (`LicenseRef-HPND-M
 - Fonov V, Evans AC, Botteron K, Almli CR, McKinstry RC, Collins DL (2011). Unbiased average
   age-appropriate atlases for pediatric studies. NeuroImage 54(1):313-327.
   https://doi.org/10.1016/j.neuroimage.2010.07.033
+- Landman B, Warfield S (2012). MICCAI 2012 workshop on multi-atlas labeling. In: MICCAI Grand
+  Challenge and Workshop on Multi-Atlas Labeling. Nice, France: CreateSpace Independent Publishing
+  Platform.
 - Mazziotta JC, Toga AW, Evans A, Fox P, Lancaster J (1995). A probabilistic atlas of the human
   brain: theory and rationale for its development. NeuroImage 2(2):89-101.
   https://doi.org/10.1006/nimg.1995.1012
@@ -111,3 +142,8 @@ The template is distributed under the MNI's copyright notice (`LicenseRef-HPND-M
 - Tohka J, Krestyannikov E, Dinov ID, MacKenzie-Graham A, Shattuck DW, Ruotsalainen U, Toga AW
   (2007). Genetic algorithms for finite mixture model based voxel classification in neuroimaging.
   IEEE Trans Med Imaging 26(5):696-711. https://doi.org/10.1109/TMI.2007.895453
+- Tustison NJ, Cook PA, Klein A, Song G, Das SR, Duda JT, Kandel BM, van Strien N, Stone JR, Gee
+  JC, Avants BB (2014). Large-scale evaluation of ANTs and FreeSurfer cortical thickness
+  measurements. NeuroImage 99:166-179. https://doi.org/10.1016/j.neuroimage.2014.05.044
+- Tustison N, Avants B (2019). ANTs_files_for_mni_icbm152_nlin_sym_09a (v1) [Data set]. Figshare.
+  https://doi.org/10.6084/m9.figshare.8061914.v1

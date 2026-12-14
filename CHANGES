@@ -1,3 +1,12 @@
+2.1.0 2026-12-14
+  - Added atlas-Tustison2019 (CC-BY-4.0, Figshare 10.6084/m9.figshare.8061914.v1):
+    ANTs 6-class tissue priors (res-1 label-{CSF,CGM,WM,SGM,BS,CBM}_probseg,
+    clamped strictly to [0, 1]), 6-class Joint Label Fusion segmentation (desc-jlf_dseg),
+    6-class Atropos segmentation (desc-atropos_dseg), and ANTs brain extraction mask
+    (desc-brain_mask).
+  - Added scripts/curate_ants_priors.py, tpl-MNI152NLin2009aSym_atlases.tsv,
+    atlas-Tustison2019_description.json, lookup tables, and docs/atlases/Tustison2019.md.
+
 2.0.0 2026-12-08
   - File names follow TemplateFlow 2.0 (BIDS 1.11.0): 1 file renamed. .renames.tsv
     lists the former names, which the TemplateFlow client serves, with a warning,
